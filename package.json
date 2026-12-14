@@ -1,0 +1,29 @@
+{
+  "name": "gul-muhammad-shoemakers",
+  "private": true,
+  "version": "25.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "format": "prettier --write \"src/**/*.{js,jsx,css}\" \"*.{json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,css}\" \"*.{json,md}\""
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "firebase": "^13.5.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "^6.30.6",
+    "vite": "^6.4.6"
+  },
+  "devDependencies": {
+    "prettier": "3.5.3"
+  }
+}

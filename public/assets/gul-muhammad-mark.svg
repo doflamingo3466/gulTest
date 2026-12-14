@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Gul Muhammad Shoemakers monogram</title>
+  <circle cx="60" cy="60" r="54" fill="#2a0813"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="#c49a62" stroke-width="1.6"/>
+  <path d="M60 18v10M60 92v10M18 60h10M92 60h10" stroke="#c49a62" stroke-width="1.4"/>
+  <text x="60" y="68" text-anchor="middle" fill="#f5e6d2" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="-3">GM</text>
+  <path d="M35 80h50" stroke="#c49a62" stroke-width="1"/>
+  <text x="60" y="89" text-anchor="middle" fill="#c49a62" font-family="Arial,sans-serif" font-size="6.5" letter-spacing="2">EST. 1968</text>
+</svg>

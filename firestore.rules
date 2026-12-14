@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===================== PRODUCTS =====================
+    // Readable by anyone, writable only by admins
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== ORDERS =====================
+    // Readable by the order owner (customer email matches) or admins
+    // Writable only by admins or when creating a new order
+    match /orders/{orderId} {
+      allow read: if request.auth != null && (
+        request.auth.token.email == resource.data.userEmail ||
+        request.auth.token.email == 'admin@gulmuhammad.pk'
+      );
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== USERS =====================
+    // Readable/writable only by the user themselves or admins
+    match /users/{userId} {
+      allow read: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.auth.token.email == 'admin@gulmuhammad.pk'
+      );
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow update: if request.auth != null && (
+        request.auth.uid == userId ||
+        request.auth.token.email == 'admin@gulmuhammad.pk'
+      );
+      allow delete: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== COUPONS =====================
+    // Readable by anyone, writable only by admins
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== REVIEWS =====================
+    // Readable by anyone, writable by customers who own the review or admins
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.token.email == request.resource.data.email;
+      allow update: if request.auth != null && (
+        request.auth.token.email == resource.data.email ||
+        request.auth.token.email == 'admin@gulmuhammad.pk'
+      );
+      allow delete: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== MESSAGES =====================
+    // Readable only by admins, writable by anyone (contact form)
+    match /messages/{messageId} {
+      allow read: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+      allow create: if true;
+      allow update, delete: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== SITE CONTENT =====================
+    // Readable by anyone, writable only by admins
+    match /siteContent/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== HERO SLIDES =====================
+    // Readable by anyone, writable only by admins
+    match /heroSlides/{slideId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+
+    // ===================== DELETED SEED PRODUCTS =====================
+    // Readable/writable only by admins
+    match /deletedSeedProducts/{docId} {
+      allow read, write: if request.auth != null && request.auth.token.email == 'admin@gulmuhammad.pk';
+    }
+  }
+}
